@@ -1,0 +1,15 @@
+{
+  "name": "kitejobs",
+  "displayName": "KiteJobs",
+  "version": "1.0.0",
+  "description": "Today's best-matching open US jobs for your résumé, the ones you applied to, and a résumé tailored honestly for one job. KiteJobs never applies for you.",
+  "author": { "name": "KITEJOBS PRIVATE LIMITED", "email": "support@kitejobs.ai", "url": "https://kitejobs.ai" },
+  "homepage": "https://kitejobs.ai",
+  "license": "MIT",
+  "keywords": ["jobs", "job search", "résumé", "job matching", "applications"],
+  "icon": "./assets/icon.svg",
+  "documentationUrl": "https://kitejobs.ai/how-to-use",
+  "supportUrl": "https://kitejobs.ai/contact",
+  "privacyPolicyUrl": "https://kitejobs.ai/privacy",
+  "termsOfServiceUrl": "https://kitejobs.ai/terms"
+}

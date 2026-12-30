@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "kitejobs": { "type": "http", "url": "https://kitejobs.ai/mcp" }
+  }
+}

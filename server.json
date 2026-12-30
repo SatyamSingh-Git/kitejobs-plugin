@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.kitejobs/kitejobs",
+  "title": "KiteJobs",
+  "description": "A person's best-matching open US jobs each day, from their résumé, and the jobs they track.",
+  "version": "1.0.0",
+  "websiteUrl": "https://kitejobs.ai",
+  "icons": [{ "src": "https://kitejobs.ai/icon.svg", "mimeType": "image/svg+xml" }],
+  "remotes": [{ "type": "streamable-http", "url": "https://kitejobs.ai/mcp" }]
+}

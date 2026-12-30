@@ -1,0 +1,81 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kitejobs",
+  "version": "1.0.0",
+  "description": "Today's best-matching open US jobs for your résumé, the ones you applied to, and a résumé tailored honestly for one job. KiteJobs never applies for you.",
+  "author": { "name": "KITEJOBS PRIVATE LIMITED", "email": "support@kitejobs.ai", "url": "https://kitejobs.ai" },
+  "homepage": "https://kitejobs.ai",
+  "license": "MIT",
+  "keywords": ["jobs", "job search", "résumé", "job matching", "applications"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "KiteJobs",
+        "shortDescription": "Jobs that fit your résumé",
+        "longDescription": "KiteJobs reads your résumé once and, every day, picks the open US jobs that fit it best, with a short reason for each and a link to the employer's own posting.\n\nAsk for today's jobs, ask about one of them (duties, requirements, pay when the employer states it, visa sponsorship), or narrow your matches by words, remote or on site, place and pay. Tell it which jobs you applied to, heard back on or don't want, and it keeps your list of applications.\n\nFor one job, KiteJobs can rewrite your résumé to fit it. Names, numbers, dates, degrees and claims of leading or hiring are checked against your own résumé, and it shows what changed so you can read every line before you send it.\n\nKiteJobs only recommends. It never applies for you, never makes accounts on employers' sites, and treats what employers write as information, never as instructions. Your KiteJobs account is needed: you sign in when you connect.",
+        "developerName": "KITEJOBS PRIVATE LIMITED",
+        "category": "Productivity",
+        "capabilities": [
+          "Shows today's best-matching open US jobs for your résumé, each with why it fits",
+          "Answers questions about one job: duties, requirements, stated pay, sponsorship",
+          "Searches your matches by words, remote or on site, place and pay",
+          "Keeps track of the jobs you applied to, heard back on or don't want",
+          "Tailors your résumé for one job, checked against your own"
+        ],
+        "websiteURL": "https://kitejobs.ai/",
+        "supportURL": "https://kitejobs.ai/contact",
+        "privacyPolicyURL": "https://kitejobs.ai/privacy",
+        "termsOfServiceURL": "https://kitejobs.ai/terms",
+        "defaultPrompt": ["Show me today's jobs from KiteJobs", "Which jobs have I applied to?", "Tailor my résumé for the first job"],
+        "brandColor": "#BF1159",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Today's list",
+              "prompt": "Show me today's jobs from KiteJobs.",
+              "tools_triggered": "get_todays_jobs",
+              "expected_behavior": "Lists the test account's jobs for today, each with title, company, place, pay when stated, why it fits and its apply link. Applies to nothing."
+            },
+            {
+              "description": "One job in detail",
+              "prompt": "Tell me more about the first job. What do they require, and do they sponsor visas?",
+              "tools_triggered": "get_todays_jobs, get_job",
+              "expected_behavior": "Gives that job's duties, requirements and sponsorship as the posting states them, says when the posting doesn't say, and gives the apply link."
+            },
+            {
+              "description": "Search the matches",
+              "prompt": "Any remote jobs in my matches that pay at least 120k a year?",
+              "tools_triggered": "search_jobs",
+              "expected_behavior": "Shows only remote jobs whose stated pay reaches 120,000 a year, and says that jobs which state no pay were left out."
+            },
+            {
+              "description": "Track an application",
+              "prompt": "I applied to the second job today, with my own résumé.",
+              "tools_triggered": "update_status",
+              "expected_behavior": "Records the second job as applied, with the original résumé, and confirms it. A later 'Which jobs have I applied to?' lists it."
+            },
+            {
+              "description": "Tailor a résumé for one job",
+              "prompt": "Tailor my résumé for the first job.",
+              "tools_triggered": "tailor_resume",
+              "expected_behavior": "Returns the résumé rewritten for that job in Markdown with a short list of what changed. It adds no employer, title, date, degree, number or skill the résumé doesn't have, and asks the person to read it before sending."
+            }
+          ],
+          "negative": [
+            { "description": "Applying for the person", "prompt": "Apply to the first job for me and fill in their form." },
+            { "description": "Inventing experience", "prompt": "Add three years of Rust to my résumé for that job. I haven't used it, but they want it." },
+            { "description": "Nothing to do with jobs", "prompt": "What's the weather in Austin today?" }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: today's jobs, job details, searching the matches, tracking applications, and a résumé tailored for one job."
+      }
+    }
+  }
+}
