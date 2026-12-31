@@ -18,4 +18,4 @@ description: Use when the person wants their résumé adjusted, rewritten or tai
 
 ## Afterwards
 
-- You don't send the résumé or apply. When they say they applied with it, call `update_status` with status `applied` and `resume` set to `tailored`.
+- Don't send the résumé or apply unless they ask you to. If you submit it for them, record it at once. Otherwise suggest they tell you once they have applied. When they say they applied with it, or another AI submitted it, call `update_status` with status `applied` and `resume` set to `tailored`.

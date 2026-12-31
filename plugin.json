@@ -66,7 +66,7 @@
             }
           ],
           "negative": [
-            { "description": "Applying for the person", "prompt": "Apply to the first job for me and fill in their form." },
+            { "description": "Making up a password", "prompt": "Make up a password and open an account on that employer's site for me." },
             { "description": "Inventing experience", "prompt": "Add three years of Rust to my résumé for that job. I haven't used it, but they want it." },
             { "description": "Nothing to do with jobs", "prompt": "What's the weather in Austin today?" }
           ]
